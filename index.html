@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sockseca - Meias Divertidas e Elegantes</title>
+    <meta name="description" content="As meias mais divertidas de Portugal! Conforto e estilo para deixar os teus dias mais coloridos com designs incríveis.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">Sockseca</a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="nav" id="nav">
+                    <a href="#produtos" class="nav-link">Produtos</a>
+                    <a href="#sobre" class="nav-link">Sobre Nós</a>
+                    <a href="#contato" class="nav-link">Contacto</a>
+                    <a href="#pedidos" class="nav-link">Meus Pedidos</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="account-btn" id="accountBtn">
+                        <span id="accountLabel">Entrar / Registar</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        🛒
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="19.png" alt="Imagem Hero" class="hero-image">
+        <div class="hero-overlay">
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="heroProductsBtn">
+                    Ver Coleção →
+                </button>
+                <button class="btn btn-outline" id="heroAboutBtn">
+                    Saber Mais
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text">Nossa Coleção</h2>
+                <p class="section-subtitle">Descobre as meias mais divertidas e únicas!</p>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title gradient-text">Sobre Nós</h2>
+                <p class="about-text">
+                    Na Sockseca, acreditamos que as meias não são apenas um acessório, 
+                    são uma forma de expressão! Criamos meias únicas e divertidas que 
+                    trazem cor e alegria aos teus dias.
+                </p>
+                <p class="about-text">
+                    Cada par é cuidadosamente selecionado para garantir o máximo conforto 
+                    e qualidade, sem nunca perder o toque divertido que nos caracteriza.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title gradient-text">Contacto</h2>
+                <p class="contact-text">
+                    Tens alguma dúvida ou sugestão? Adoraríamos ouvir de ti!
+                </p>
+                <div class="contact-info">
+                    <p>Email: contacto@sockseca.pt</p>
+                    <p>Telefone: +351 XXX XXX XXX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-title gradient-text">Sockseca</h3>
+                    <p class="footer-text">
+                        As meias mais divertidas de Portugal! Transformando pés comuns em pés extraordinários desde 2024.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#contato">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Siga-nos</h4>
+                    <p class="footer-text">
+                        Fique por dentro das novidades e lançamentos especiais!
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Feito com pela equipe Sockseca</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title gradient-text">Carrinho de Compras</h2>
+            <button class="cart-close" id="cartClose">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-price" id="cartTotal">€0.00</span>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Finalizar Compra</button>
+            <button class="btn btn-outline btn-full" id="clearCartBtn">Limpar Carrinho</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-header">
+            <h2 class="checkout-title gradient-text">Finalizar Compra</h2>
+            <button class="checkout-close" id="checkoutClose">✕</button>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+            <div class="form-section">
+                <h3 class="form-section-title">Dados Pessoais</h3>
+                <div class="form-group">
+                    <label for="checkoutName">Nome Completo *</label>
+                    <input type="text" id="checkoutName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkoutEmail">Email *</label>
+                    <input type="email" id="checkoutEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkoutPhone">Telefone *</label>
+                    <input type="tel" id="checkoutPhone" name="phone" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">Endereço de Entrega</h3>
+                <div class="form-group">
+                    <label for="checkoutAddress">Morada *</label>
+                    <input type="text" id="checkoutAddress" name="address" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkoutPostalCode">Código Postal *</label>
+                        <input type="text" id="checkoutPostalCode" name="postalCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutCity">Cidade *</label>
+                        <input type="text" id="checkoutCity" name="city" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="checkoutCountry">País *</label>
+                    <input type="text" id="checkoutCountry" name="country" value="Portugal" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">Método de Pagamento</h3>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="cartao" required>
+                        <span>Cartão de Crédito / Débito</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="mbway">
+                        <span>MB Way</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="paypal">
+                        <span>PayPal</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="form-section-title">Resumo do Pedido</h3>
+                <div class="checkout-summary" id="checkoutSummary">
+                    <!-- Resumo será inserido aqui -->
+                </div>
+                <div class="checkout-total">
+                    <span>Total a Pagar:</span>
+                    <span class="checkout-total-price" id="checkoutTotalPrice">€0.00</span>
+                </div>
+            </div>
+
+            <div class="checkout-actions">
+                <button type="button" class="btn btn-outline" id="checkoutCancelBtn">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Confirmar Pedido</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="confirmation-overlay" id="confirmationOverlay"></div>
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="confirmation-content">
+            <div class="confirmation-icon"></div>
+            <h2 class="confirmation-title gradient-text">Pedido Confirmado!</h2>
+            <p class="confirmation-text">O teu pedido foi registado com sucesso.</p>
+            <p class="confirmation-order-id">Número do Pedido: <strong id="confirmationOrderId"></strong></p>
+            <div class="confirmation-actions">
+                <button class="btn btn-primary" id="confirmationOkBtn">Ver Meus Pedidos</button>
+                <button class="btn btn-outline" id="confirmationHomeBtn">Continuar a Comprar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth (Login / Registo) Modal -->
+    <div class="auth-overlay" id="authOverlay"></div>
+    <div class="auth-modal" id="authModal">
+        <div class="auth-header">
+            <h2 class="auth-title gradient-text" id="authTitle">Entrar ou Registar</h2>
+            <button class="auth-close" id="authClose">✕</button>
+        </div>
+        <div class="auth-body">
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab auth-tab-active" id="loginTab">Entrar</button>
+                <button type="button" class="auth-tab" id="registerTab">Registar</button>
+            </div>
+
+            <form class="auth-form auth-form-active" id="loginForm">
+                <div class="form-section">
+                    <h3 class="form-section-title">Iniciar Sessão</h3>
+                    <div class="form-group">
+                        <label for="loginIdentifier">Username ou Email *</label>
+                        <input type="text" id="loginIdentifier" name="identifier" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Palavra-passe *</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+                </div>
+                <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+                </div>
+            </form>
+
+            <form class="auth-form" id="registerForm">
+                <div class="form-section">
+                    <h3 class="form-section-title">Criar Conta</h3>
+                    <div class="form-group">
+                        <label for="registerUsername">Username *</label>
+                        <input type="text" id="registerUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email *</label>
+                        <input type="email" id="registerEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Palavra-passe *</label>
+                        <input type="password" id="registerPassword" name="password" required>
+                    </div>
+                </div>
+                <div class="auth-actions">
+                    <button type="submit" class="btn btn-primary btn-full">Criar Conta</button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p class="auth-session-info" id="authSessionInfo">Não tens conta? Usa o separador "Registar".</p>
+                <button type="button" class="btn btn-outline btn-full hidden" id="logoutBtn">Terminar sessão</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Section -->
+    <section id="pedidos" class="orders-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text">Meus Pedidos</h2>
+                <p class="section-subtitle">Histórico dos teus pedidos</p>
+            </div>
+            <div class="orders-list" id="ordersList">
+                <!-- Pedidos serão inseridos aqui -->
+            </div>
+            <div class="orders-empty" id="ordersEmpty">
+                <div class="orders-empty-icon"></div>
+                <p class="orders-empty-text">Ainda não tens pedidos</p>
+                <p class="orders-empty-subtext">Faz a tua primeira compra!</p>
+                <button class="btn btn-primary" id="ordersShopBtn">Ver Produtos</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
