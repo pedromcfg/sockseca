@@ -3,63 +3,63 @@ const products = [
     {
         id: 1,
         name: "SocksBurguer",
-        price: 14.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/Canon0387.jpg?v=1698325960&width=2000",
         description: "Meias SocksBurguer térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 2,
         name: "SocksBigBurguer",
-        price: 14.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/Canon0415.jpg?v=1698325966&width=600",
         description: "Meias SocksBigBurguer térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 3,
         name: "BeerSocks",
-        price: 17.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/Canon0471.jpg?v=1701184149&width=800",
         description: "Meias BeerSocks térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 4,
         name: "LemonSocks",
-        price: 14.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/Sobrinhasmalucas-56.jpg?v=1702990355&width=2000",
         description: "Meias LemonSocks térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 5,
         name: "PopSocksCorn",
-        price: 14.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/Maria1011-1.jpg?v=1699631533&width=2000",
         description: "Meias PopSocksCorn térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 6,
         name: "CokeSocks",
-        price: 14.99,
+        price: 24.99,
         image: "https://ameias.pt/cdn/shop/files/meias_divertidas_originais_coca_cola.jpg?v=1747302952&width=2000",
         description: "Meias CokeSocks térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 7,
         name: "HeroMommySocks",
-        price: 44.99,
+        price: 69.99,
         image: "https://ameias.pt/cdn/shop/files/mae-4.jpg?v=1712673292&width=1000",
         description: "Meias HeroMommySocks térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 8,
         name: "ALWAYSinSOCKSLOVE",
-        price: 44.99,
+        price: 69.99,
         image: "https://ameias.pt/cdn/shop/files/love-ameias--5-2.jpg?v=1705427861&width=2000",
         description: "Meias ALWAYSinSOCKSLOVE térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
     {
         id: 9,
         name: "LoveGodSocks",
-        price: 39.99,
+        price: 69.99,
         image: "https://ameias.pt/cdn/shop/files/love-ameias.jpg?v=1705427500&width=2000",
         description: "Meias LoveGodSocks térmicas e impermiaveis, quentinhas e divertidas — uma boa compra para os dias frios!"
     },
@@ -69,8 +69,8 @@ const products = [
 let currentUser = null;
 let pendingCheckoutAfterLogin = false;
 
-const USERS_KEY = 'sockseca-users';
-const CURRENT_USER_KEY = 'sockseca-current-user';
+const USERS_KEY = 'sokseca-users';
+const CURRENT_USER_KEY = 'sokseca-current-user';
 
 function getUsers() {
     const saved = localStorage.getItem(USERS_KEY);
@@ -236,7 +236,7 @@ let cart = [];
 
 // Carregar carrinho do localStorage
 function loadCart() {
-    const savedCart = localStorage.getItem('sockseca-cart');
+    const savedCart = localStorage.getItem('sokseca-cart');
     if (savedCart) {
         try {
             cart = JSON.parse(savedCart);
@@ -250,7 +250,7 @@ function loadCart() {
 
 // Salvar carrinho no localStorage
 function saveCart() {
-    localStorage.setItem('sockseca-cart', JSON.stringify(cart));
+    localStorage.setItem('sokseca-cart', JSON.stringify(cart));
 }
 
 // Adicionar produto ao carrinho
@@ -293,7 +293,7 @@ function updateQuantity(productId, newQuantity) {
 // Limpar carrinho
 function clearCart() {
     cart = [];
-    localStorage.removeItem('sockseca-cart');
+    localStorage.removeItem('sokseca-cart');
     updateCartUI();
 }
 
@@ -504,7 +504,7 @@ function processOrder(formData) {
     // Salvar pedido no localStorage
     const orders = getOrders();
     orders.unshift(order); // Adicionar no início
-    localStorage.setItem('sockseca-orders', JSON.stringify(orders));
+    localStorage.setItem('sokseca-orders', JSON.stringify(orders));
     
     // Limpar carrinho
     clearCart();
@@ -521,7 +521,7 @@ function processOrder(formData) {
 
 // Obter pedidos do localStorage
 function getOrders() {
-    const savedOrders = localStorage.getItem('sockseca-orders');
+    const savedOrders = localStorage.getItem('sokseca-orders');
     if (savedOrders) {
         try {
             return JSON.parse(savedOrders);
